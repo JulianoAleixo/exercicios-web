@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "dobro-do-numero",
+  "title": "Dobro do número",
+  "difficulty": "iniciante",
+  "tags": ["dom", "formularios"],
+  "languages": ["html", "js"],
+  "description": "Crie um campo `<input>` do tipo **number** com id `numero`, um botão com id `calcular` e um parágrafo com id `resultado`.\n\nAo clicar no botão, o parágrafo deve mostrar o **dobro** do número digitado (apenas o valor, por exemplo `8`).",
+  "starterCode": {
+    "html": "<!-- seu HTML aqui -->\n",
+    "js": "// seu código aqui\n"
+  },
+  "tests": [
+    {
+      "id": "campo-numero",
+      "description": "Existe um input com id 'numero' do tipo number",
+      "type": "attributeEquals",
+      "selector": "input#numero",
+      "attribute": "type",
+      "expected": "number"
+    },
+    {
+      "id": "botao-calcular",
+      "description": "Existe um botão com id 'calcular'",
+      "type": "elementExists",
+      "selector": "button#calcular"
+    },
+    {
+      "id": "resultado-unico",
+      "description": "Existe um único elemento com id 'resultado'",
+      "type": "script",
+      "code": "assert(document.querySelectorAll('#resultado').length === 1, 'Deve existir exatamente um elemento com id resultado.')"
+    },
+    {
+      "id": "dobro-de-4",
+      "description": "Digitando 4 e clicando, o resultado é 8",
+      "type": "afterAction",
+      "actions": [
+        { "type": "input", "selector": "#numero", "value": "4" },
+        { "type": "click", "selector": "#calcular" }
+      ],
+      "then": { "type": "textEquals", "selector": "#resultado", "expected": "8" }
+    },
+    {
+      "id": "dobro-de-21",
+      "description": "Digitando 21 e clicando, o resultado é 42",
+      "type": "afterAction",
+      "actions": [
+        { "type": "input", "selector": "#numero", "value": "21" },
+        { "type": "click", "selector": "#calcular" }
+      ],
+      "then": { "type": "textEquals", "selector": "#resultado", "expected": "42" }
+    }
+  ]
+}

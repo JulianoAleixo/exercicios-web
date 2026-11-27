@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "botao-troca-texto",
+  "title": "Botão que troca o texto",
+  "difficulty": "iniciante",
+  "tags": ["dom", "eventos"],
+  "languages": ["html", "css", "js"],
+  "description": "Crie um botão com o id `meu-botao` e o texto **Clique aqui**.\n\nAo clicar nele, o parágrafo `#mensagem` deve exibir **Olá, mundo!**.",
+  "starterCode": {
+    "html": "<p id=\"mensagem\"></p>\n",
+    "css": "",
+    "js": "// seu código aqui\n"
+  },
+  "execution": { "timeoutMs": 3000 },
+  "tests": [
+    {
+      "id": "botao-existe",
+      "description": "Existe um botão com id 'meu-botao'",
+      "type": "elementExists",
+      "selector": "button#meu-botao"
+    },
+    {
+      "id": "botao-texto",
+      "description": "O botão tem o texto 'Clique aqui'",
+      "type": "textEquals",
+      "selector": "#meu-botao",
+      "expected": "Clique aqui"
+    },
+    {
+      "id": "mensagem-vazia-inicio",
+      "description": "A mensagem começa vazia",
+      "type": "textEquals",
+      "selector": "#mensagem",
+      "expected": ""
+    },
+    {
+      "id": "clique-troca-texto",
+      "description": "Após o clique, #mensagem exibe 'Olá, mundo!'",
+      "type": "afterAction",
+      "actions": [{ "type": "click", "selector": "#meu-botao" }],
+      "then": { "type": "textEquals", "selector": "#mensagem", "expected": "Olá, mundo!" }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "lista-vermelha",
+  "title": "Lista de frutas em vermelho",
+  "difficulty": "iniciante",
+  "tags": ["html", "css"],
+  "languages": ["html", "css"],
+  "description": "Crie uma lista não ordenada (`<ul>`) com o id `frutas` contendo **3 itens** (`<li>`).\n\nDepois, use CSS para deixar o texto dos itens na cor **vermelha** (`red`).",
+  "starterCode": {
+    "html": "<!-- seu HTML aqui -->\n",
+    "css": "/* seu CSS aqui */\n"
+  },
+  "tests": [
+    {
+      "id": "lista-existe",
+      "description": "Existe um <ul> com id 'frutas'",
+      "type": "elementExists",
+      "selector": "ul#frutas"
+    },
+    {
+      "id": "tres-itens",
+      "description": "A lista tem exatamente 3 itens",
+      "type": "elementCount",
+      "selector": "#frutas li",
+      "expected": 3
+    },
+    {
+      "id": "itens-vermelhos",
+      "description": "Os itens estão com a cor vermelha",
+      "type": "styleEquals",
+      "selector": "#frutas li",
+      "property": "color",
+      "expected": "rgb(255, 0, 0)"
+    }
+  ]
+}
